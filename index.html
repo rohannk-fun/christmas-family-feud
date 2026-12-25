@@ -9,7 +9,21 @@ body.board-popout .question{font-size:clamp(2rem,5vw,4rem)}
 body.board-popout .answer{min-height:clamp(68px,10vh,110px);font-size:clamp(1.1rem,2vw,1.7rem)}
 body.board-popout .score{font-size:clamp(3rem,6vw,5rem)}
 
-:root{--pine:#0a382b;--gold:#f3c969;--red:#a91f32;--cream:#fff8e9;--ink:#18352b;--blue:#174e78}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b684c,#06271f);color:#fff;font-family:system-ui,sans-serif}header{text-align:center;padding:16px}h1{color:#ffedb6;font:900 clamp(2rem,5vw,3.5rem) Georgia;margin:0}nav{display:flex;justify-content:center;gap:10px;margin:0 0 18px}.tab,button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.tab{background:#24483c;color:white;border:2px solid var(--gold)}.tab.active{background:var(--gold);color:#18352b}main{width:min(1150px,96vw);margin:auto}.panel{display:none}.panel.active{display:block}.card{background:var(--cream);color:var(--ink);border:3px solid var(--gold);border-radius:18px;padding:clamp(14px,3vw,28px);box-shadow:0 12px 35px #001b1680}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#426255;font-weight:900}.pill{background:#e4eee4;border-radius:30px;padding:8px 12px}.question{text-align:center;font:800 clamp(1.5rem,4vw,2.6rem) Georgia;margin:28px auto;max-width:900px}.scores,.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:18px auto}.team{background:#e7f0e7;border:2px solid #b7d0bb;border-radius:14px;text-align:center;padding:10px}.team.current{outline:4px solid var(--gold)}.name{font-weight:900}.score{font-size:3rem;font-weight:950;color:#126044}.answer{background:#174b79;color:white;border:3px solid #e9c65f;border-radius:12px;padding:16px;display:flex;justify-content:space-between;font-weight:900;min-height:64px}.answer.hidden .word,.answer.hidden .pts{visibility:hidden}.strikes{text-align:center;color:var(--red);font-size:2.4rem;font-weight:900;letter-spacing:8px}.host{display:grid;grid-template-columns:1fr 1fr;gap:16px}.section{background:#edf3eb;border:1px solid #c9d9c8;border-radius:14px;padding:16px}.section h2{color:#14563e;font:800 1.3rem Georgia;margin:0 0 12px}label{display:block;font-weight:800;margin:10px 0 5px}input,select{width:100%;padding:10px;border:1px solid #9eb5a4;border-radius:8px;font:inherit}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}.green{background:#126044;color:white}.red{background:var(--red);color:white}.blue{background:#174e78;color:white}.gold{background:#bd8116;color:white}.dark{background:#344e43;color:white}.buzz{display:grid;grid-template-columns:1fr 1fr;gap:10px}.buzz button{background:var(--red);color:white;border:2px solid var(--gold)}.buzz button+button{background:#174e78}.status{background:white;border:1px solid #c7d7c6;border-radius:10px;padding:12px;margin-top:12px;font-weight:750;min-height:46px}.roster{display:grid;grid-template-columns:1fr 1fr;gap:10px}.playerteam{background:#fff;border:1px solid #c7d7c6;border-radius:10px;padding:10px}.playerteam h3{margin:0 0 8px;color:#14563e}.players{display:grid;grid-template-columns:1fr 1fr;gap:6px}.player{background:#e8eee8;color:#24483a;border:2px solid transparent;padding:8px 4px;font-size:.82rem;overflow:hidden;text-overflow:ellipsis}.player.selected{background:#fff0c5;border-color:#bd8116;color:#563b08}.hint{color:#61746a;font-size:.85rem;line-height:1.4}@media(max-width:700px){.host{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.roster{grid-template-columns:1fr}}
+:root{--pine:#0a382b;--gold:#f3c969;--red:#a91f32;--cream:#fff8e9;--ink:#18352b;--blue:#174e78}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b684c,#06271f);color:#fff;font-family:system-ui,sans-serif}header{text-align:center;padding:16px}h1{color:#ffedb6;font:900 clamp(2rem,5vw,3.5rem) Georgia;margin:0}nav{display:flex;justify-content:center;gap:10px;margin:0 0 18px}.tab,button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.tab{background:#24483c;color:white;border:2px solid var(--gold)}.tab.active{background:var(--gold);color:#18352b}main{width:min(1150px,96vw);margin:auto}.panel{display:none}.panel.active{display:block}.card{background:var(--cream);color:var(--ink);border:3px solid var(--gold);border-radius:18px;padding:clamp(14px,3vw,28px);box-shadow:0 12px 35px #001b1680}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#426255;font-weight:900}.pill{background:#e4eee4;border-radius:30px;padding:8px 12px}.question{text-align:center;font:800 clamp(1.5rem,4vw,2.6rem) Georgia;margin:28px auto;max-width:900px}.scores,.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:18px auto}.team{background:#e7f0e7;border:2px solid #b7d0bb;border-radius:14px;text-align:center;padding:10px}.team.current{outline:4px solid var(--gold)}.name{font-weight:900}.score{font-size:3rem;font-weight:950;color:#126044}.answer{background:#174b79;color:white;border:3px solid #e9c65f;border-radius:12px;padding:16px;display:flex;justify-content:space-between;font-weight:900;min-height:64px}.answer.hidden .word,.answer.hidden .pts{visibility:hidden}.strikes{text-align:center;color:var(--red);font-size:2.4rem;font-weight:900;letter-spacing:8px}.host{display:grid;grid-template-columns:1fr 1fr;gap:16px}.section{background:#edf3eb;border:1px solid #c9d9c8;border-radius:14px;padding:16px}.section h2{color:#14563e;font:800 1.3rem Georgia;margin:0 0 12px}label{display:block;font-weight:800;margin:10px 0 5px}input,select{width:100%;padding:10px;border:1px solid #9eb5a4;border-radius:8px;font:inherit}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}.green{background:#126044;color:white}.red{background:var(--red);color:white}.blue{background:#174e78;color:white}.gold{background:#bd8116;color:white}.dark{background:#344e43;color:white}.buzz{display:grid;grid-template-columns:1fr 1fr;gap:10px}.buzz button{background:var(--red);color:white;border:2px solid var(--gold)}.buzz button+button{background:#174e78}.status{background:white;border:1px solid #c7d7c6;border-radius:10px;padding:12px;margin-top:12px;font-weight:750;min-height:46px}.roster{display:grid;grid-template-columns:1fr 1fr;gap:10px}.playerteam{background:#fff;border:1px solid #c7d7c6;border-radius:10px;padding:10px}.playerteam h3{margin:0 0 8px;color:#14563e}.players{display:grid;grid-template-columns:1fr 1fr;gap:6px}.player{background:#e8eee8;color:#24483a;border:2px solid transparent;padding:8px 4px;font-size:.82rem;overflow:hidden;text-overflow:ellipsis}.player.selected{background:#fff0c5;border-color:#bd8116;color:#563b08}.hint{color:#61746a;font-size:.85rem;line-height:1.4}@keyframes answerReveal{0%{opacity:0;transform:perspective(500px) rotateX(-70deg) scale(.82);filter:brightness(2)}65%{transform:perspective(500px) rotateX(8deg) scale(1.04)}100%{opacity:1;transform:perspective(500px) rotateX(0) scale(1);filter:brightness(1)}}
+@keyframes scorePop{0%{transform:scale(.7);color:#bd8116}55%{transform:scale(1.22);color:#bd8116}100%{transform:scale(1);color:#126044}}
+@keyframes strikeJolt{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes boardEntrance{0%{opacity:.65;transform:translateY(14px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes festiveGlow{0%,100%{box-shadow:0 12px 35px #001b1680,0 0 0 #f3c96900}50%{box-shadow:0 12px 35px #001b1680,0 0 28px #f3c96988}}
+@keyframes confettiFall{0%{transform:translateY(-12vh) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(760deg);opacity:0}}
+.answer:not(.hidden){animation:answerReveal .55s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
+.score{animation:scorePop .48s ease-out}
+#strikes{animation:boardEntrance .25s ease-out}
+body.board-popout .card{animation:festiveGlow 4s ease-in-out infinite}
+#boardPanel .card{animation:boardEntrance .45s ease-out}
+.confetti-piece{position:fixed;z-index:9999;top:-14px;width:9px;height:15px;pointer-events:none;animation:confettiFall var(--fall) linear forwards;left:var(--left);background:var(--confetti);border-radius:2px}
+#question{transition:transform .25s ease,opacity .25s ease}
+#answers{perspective:900px}
+@media(max-width:700px){.host{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.roster{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1>🎄 CHRISTMAS FAMILY FEUD 🎅</h1><p>Two teams · One host · Holiday bragging rights</p></header>
 <nav><button class="tab active" id="boardTab">📺 Game Board</button><button class="tab" id="hostTab">🎤 Host Controls</button></nav>
@@ -79,9 +93,23 @@ function playSound(kind){
  }catch(e){}
 }
 wire("soundToggle",()=>{soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"🔊 Sound: On":"🔇 Sound: Off";if(soundEnabled)playSound("toggle");});
+function tossConfetti(){
+ const colors=["#f3c969","#a91f32","#16835b","#ffffff","#174e78"];
+ for(let i=0;i<48;i++){
+  const piece=document.createElement("span");
+  piece.className="confetti-piece";
+  piece.style.setProperty("--left",Math.random()*100+"vw");
+  piece.style.setProperty("--fall",(1.8+Math.random()*2.2)+"s");
+  piece.style.setProperty("--confetti",colors[i%colors.length]);
+  piece.style.animationDelay=(Math.random()*.35)+"s";
+  document.body.appendChild(piece);
+  setTimeout(()=>piece.remove(),4500);
+ }
+}
 function revealAt(i){
  if(i<0||revealed.includes(i))return;
  revealed.push(i);
+ tossConfetti();
  const points=rounds[round].a[i][1];
  scores[active]+=points;
  playSound("correct");
@@ -90,7 +118,7 @@ function revealAt(i){
  if(revealed.length===rounds[round].a.length)msg("All answers revealed. All points have already been added to the score.");
 }
 function submit(){const guess=$("guess").value.trim();if(!guess){msg("Type an answer first.");return}const i=findAnswer(guess);if(i<0){playSound("wrong");msg('"'+guess+'" is not on the board. Try another answer or add a strike.');$("guess").select();return}if(revealed.includes(i)){msg('"'+rounds[round].a[i][0]+'" has already been revealed.');$("guess").select();return}$("guess").value="";revealAt(i)}
-function go(n){const oldRound=round;round=Math.max(0,Math.min(rounds.length-1,n));if(round!==oldRound)playSound("round");revealed=[];strikes=0;awarded=false;render();msg("Round "+(round+1)+" loaded.")}
+function go(n){const oldRound=round;round=Math.max(0,Math.min(rounds.length-1,n));if(round!==oldRound){playSound("round");$( "boardPanel" ).style.animation="none";void $( "boardPanel" ).offsetWidth;$( "boardPanel" ).style.animation="boardEntrance .45s ease-out";}revealed=[];strikes=0;awarded=false;render();msg("Round "+(round+1)+" loaded.")}
 function wire(id,fn){$(id).onclick=fn}
 $("roundSelect").innerHTML=rounds.map((r,i)=>'<option value="'+i+'">Round '+(i+1)+": "+r.q+'</option>').join("");
 wire("boardTab",()=>tab(true));wire("hostTab",()=>tab(false));function tab(b){$("boardPanel").classList.toggle("active",b);$("hostPanel").classList.toggle("active",!b);$("boardTab").classList.toggle("active",b);$("hostTab").classList.toggle("active",!b)}
