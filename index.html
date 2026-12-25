@@ -62,16 +62,19 @@ function playSound(kind){
   const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
   audioCtx=audioCtx||new Ctx();if(audioCtx.state==="suspended")audioCtx.resume();
   const now=audioCtx.currentTime;
-  const notes=kind==="correct"?[523,659,784,1047]:kind==="wrong"?[220,165]:kind==="strike"?[330,220,165]:kind==="round"?[392,523,659]:[440,660];
+  const notes=kind==="correct"?[523,659,784,1047]:kind==="wrong"?[220,165]:kind==="strike"?[392,196,130]:kind==="round"?[392,523,659]:[440,660];
   notes.forEach((hz,i)=>{
    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-   osc.type=kind==="wrong"||kind==="strike"?"triangle":"sine";
-   osc.frequency.setValueAtTime(hz,now+i*.105);
-   gain.gain.setValueAtTime(.0001,now+i*.105);
-   gain.gain.exponentialRampToValueAtTime(.13,now+i*.105+.018);
-   gain.gain.exponentialRampToValueAtTime(.0001,now+i*.105+(kind==="correct"?.22:.17));
+   osc.type=kind==="strike"?"sawtooth":kind==="wrong"?"triangle":"sine";
+   const offset=now+i*(kind==="strike"?.13:.105);
+   const duration=kind==="strike"?.34:kind==="correct"?.22:.17;
+   const volume=kind==="strike"?.38:.13;
+   osc.frequency.setValueAtTime(hz,offset);
+   gain.gain.setValueAtTime(.0001,offset);
+   gain.gain.exponentialRampToValueAtTime(volume,offset+.018);
+   gain.gain.exponentialRampToValueAtTime(.0001,offset+duration);
    osc.connect(gain);gain.connect(audioCtx.destination);
-   osc.start(now+i*.105);osc.stop(now+i*.105+.25);
+   osc.start(offset);osc.stop(offset+duration+.04);
   });
  }catch(e){}
 }
