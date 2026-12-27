@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Family Feud</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family Feud</title>
 <style>
 body.board-popout header,body.board-popout nav,body.board-popout #hostPanel{display:none!important}
 body.board-popout main{width:min(1500px,98vw);margin:12px auto}
@@ -25,15 +25,15 @@ body.board-popout .card{animation:festiveGlow 4s ease-in-out infinite}
 #answers{perspective:900px}
 @media(max-width:700px){.host{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.roster{grid-template-columns:1fr}}
 </style></head><body>
-<header><h1>🎄 CHRISTMAS FAMILY FEUD 🎅</h1><p>Two teams · One host · Holiday bragging rights</p></header>
+<header><h1>FAMILY FEUD</h1><p>Two teams · One host · All the bragging rights</p></header>
 <nav><button class="tab active" id="boardTab">📺 Game Board</button><button class="tab" id="hostTab">🎤 Host Controls</button></nav>
 <main><section class="panel active" id="boardPanel"><div class="card">
-<div class="meta"><span class="pill" id="roundLabel"></span><span class="pill">CHRISTMAS SURVEY</span><span class="pill" id="progress"></span></div><div class="question" id="question"></div>
+<div class="meta"><span class="pill" id="roundLabel"></span><span class="pill">SURVEY ROUND</span><span class="pill" id="progress"></span></div><div class="question" id="question"></div>
 <div class="scores"><div class="team current" id="team0"><div class="name" id="name0">TEAM SANTA</div><div class="score" id="score0">0</div></div><div class="team" id="team1"><div class="name" id="name1">TEAM GRINCH</div><div class="score" id="score1">0</div></div></div>
-<div class="answers" id="answers"></div><div class="strikes" id="strikes">○　○　○</div><p style="text-align:center;color:#687b70">CHRISTMAS FAMILY FEUD · LET THE GAMES BEGIN</p></div></section>
+<div class="answers" id="answers"></div><div class="strikes" id="strikes">○　○　○</div><p style="text-align:center;color:#687b70">FAMILY FEUD · LET THE GAMES BEGIN</p></div></section>
 <section class="panel" id="hostPanel"><div class="card host">
-<div class="section"><h2>🎙️ Teams & rounds</h2><div class="row"><button class="blue" id="popout">↗ Pop out game board</button></div><p class="hint">Opens a separate display window. Keep this window for host controls. Both stay synced live.</p><label>Team 1 name</label><input id="teamName0" value="Team Santa" maxlength="28"><label>Team 2 name</label><input id="teamName1" value="Team Grinch" maxlength="28"><label>Jump to round</label><select id="roundSelect"></select><div class="row"><button class="dark" id="prev">← Previous</button><button class="green" id="next">Next round →</button></div><div class="row"><button class="red" id="reset">Reset game</button><button class="gold" id="soundToggle">🔊 Sound: On</button></div><p class="hint">Cast the Game Board tab to your TV. Keep Host Controls open on your computer.</p></div>
-<div class="section"><h2>👥 Select who's answering</h2><p class="hint">Each team has eight player slots. Click the person who is giving the answer. You can rename everyone below.</p><div class="roster" id="roster"></div><h2 style="margin-top:18px">⌨️ Enter their answer</h2><label for="guess">Type the answer</label><input id="guess" list="answerSuggestions" placeholder="Start typing an answer..." autocomplete="off"><datalist id="answerSuggestions"></datalist><div class="row"><button class="green" id="submit">Submit answer ↵</button><button class="blue" id="reveal">Reveal next manually</button></div><div class="row"><button class="red" id="strike">Add strike ✕</button><button class="gold" id="clear">Clear strikes</button></div><div class="row"><span class="hint" style="align-self:center">Points are added automatically when an answer is revealed.</span></div><div class="status" id="status">Select a player, then enter their guess.</div><p class="hint">A correct answer reveals the matching box in its real board position and displays its points. Each answer can only be revealed once.</p></div>
+<div class="section"><h2>🎙️ Teams & rounds</h2><div class="row"><button class="blue" id="popout">↗ Pop out game board</button></div><p class="hint">Opens a separate display window. Keep this window for host controls. Both stay synced live.</p><label>Team 1 name</label><input id="teamName0" value="Team 1" maxlength="28"><label>Team 2 name</label><input id="teamName1" value="Team 2" maxlength="28"><label>Jump to round</label><select id="roundSelect"></select><div class="row"><button class="dark" id="prev">← Previous</button><button class="green" id="next">Next round →</button></div><div class="row"><button class="red" id="reset">Reset game</button><button class="gold" id="soundToggle">🔊 Sound: On</button></div><p class="hint">Cast the Game Board tab to your TV. Keep Host Controls open on your computer.</p></div>
+<div class="section"><h2>👥 Select who's answering</h2><p class="hint">Each team has eight player slots. Click the person who is giving the answer. You can rename everyone below.</p><div class="roster" id="roster"></div><h2 style="margin-top:18px">⌨️ Enter their answer</h2><label for="guess">Type the answer</label><input id="guess" list="answerSuggestions" placeholder="Start typing an answer..." autocomplete="off"><datalist id="answerSuggestions"></datalist><div class="row"><button class="green" id="submit">Submit answer ↵</button><button class="blue" id="reveal">Reveal next manually</button></div><div class="row"><button class="red" id="strike">Add strike ✕</button><button class="gold" id="clear">Clear strikes</button></div><div class="row"><span class="hint" style="align-self:center">Points are awarded only when a player submits a correct answer. Manual reveals do not add points.</span></div><div class="status" id="status">Select a player, then enter their guess.</div><p class="hint">A correct answer reveals the matching box in its real board position and displays its points. Each answer can only be revealed once.</p></div>
 <div class="section" style="grid-column:1/-1"><h2>🏆 Score adjustments</h2><div class="scores" style="margin:0"><div><label id="label0">Team Santa score</label><div class="row"><button class="dark" id="minus0">−10</button><input id="manual0" type="number" min="0" value="0"><button class="green" id="plus0">+10</button></div></div><div><label id="label1">Team Grinch score</label><div class="row"><button class="dark" id="minus1">−10</button><input id="manual1" type="number" min="0" value="0"><button class="green" id="plus1">+10</button></div></div></div><h2 style="margin-top:20px">Answer key (host only)</h2><ol id="key"></ol></div></div></section></main>
 <script>
 const rounds=[
@@ -106,28 +106,27 @@ function tossConfetti(){
   setTimeout(()=>piece.remove(),4500);
  }
 }
-function revealAt(i){
+function revealAt(i,awardPoints=false){
  if(i<0||revealed.includes(i))return;
  revealed.push(i);
  tossConfetti();
  const points=rounds[round].a[i][1];
- scores[active]+=points;
- playSound("correct");
+ if(awardPoints){scores[active]+=points;playSound("correct");}
  render();
- msg(players[active][activePlayer]+" got it! "+rounds[round].a[i][0]+" revealed. "+points+" points automatically added to "+team(active)+".");
- if(revealed.length===rounds[round].a.length)msg("All answers revealed. All points have already been added to the score.");
+ msg(awardPoints?players[active][activePlayer]+" got it! "+rounds[round].a[i][0]+" revealed. "+points+" points added to "+team(active)+".":"Revealed "+rounds[round].a[i][0]+". No points awarded for a manual reveal.");
+ if(revealed.length===rounds[round].a.length)msg("All answers revealed.");
 }
-function submit(){const guess=$("guess").value.trim();if(!guess){msg("Type an answer first.");return}const i=findAnswer(guess);if(i<0){playSound("wrong");msg('"'+guess+'" is not on the board. Try another answer or add a strike.');$("guess").select();return}if(revealed.includes(i)){msg('"'+rounds[round].a[i][0]+'" has already been revealed.');$("guess").select();return}$("guess").value="";revealAt(i)}
+function submit(){const guess=$("guess").value.trim();if(!guess){msg("Type an answer first.");return}const i=findAnswer(guess);if(i<0){playSound("wrong");msg('"'+guess+'" is not on the board. Try another answer or add a strike.');$("guess").select();return}if(revealed.includes(i)){msg('"'+rounds[round].a[i][0]+'" has already been revealed.');$("guess").select();return}$("guess").value="";revealAt(i,true)}
 function go(n){const oldRound=round;round=Math.max(0,Math.min(rounds.length-1,n));if(round!==oldRound){playSound("round");$( "boardPanel" ).style.animation="none";void $( "boardPanel" ).offsetWidth;$( "boardPanel" ).style.animation="boardEntrance .45s ease-out";}revealed=[];strikes=0;awarded=false;render();msg("Round "+(round+1)+" loaded.")}
 function wire(id,fn){$(id).onclick=fn}
 $("roundSelect").innerHTML=rounds.map((r,i)=>'<option value="'+i+'">Round '+(i+1)+": "+r.q+'</option>').join("");
 wire("boardTab",()=>tab(true));wire("hostTab",()=>tab(false));function tab(b){$("boardPanel").classList.toggle("active",b);$("hostPanel").classList.toggle("active",!b);$("boardTab").classList.toggle("active",b);$("hostTab").classList.toggle("active",!b)}
-wire("submit",submit);$("guess").addEventListener("input",updateSuggestions);$("guess").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});wire("reveal",()=>revealAt(rounds[round].a.findIndex((_,i)=>!revealed.includes(i))));wire("strike",()=>{strikes=Math.min(3,strikes+1);playSound("strike");render();msg(strikes===3?"Three strikes! Other team gets a chance to steal.":"Strike added.")});wire("clear",()=>{strikes=0;render();msg("Strikes cleared.")});wire("prev",()=>go(round-1));wire("next",()=>go(round+1));$("roundSelect").onchange=()=>go(+$("roundSelect").value);wire("reset",()=>{if(confirm("Reset all scores and return to round one?")){round=0;revealed=[];strikes=0;scores=[0,0];active=0;activePlayer=0;awarded=false;render();msg("New game started.")}});for(let i=0;i<2;i++){$("teamName"+i).oninput=render;$("minus"+i).onclick=()=>{scores[i]=Math.max(0,scores[i]-10);render()};$("plus"+i).onclick=()=>{scores[i]+=10;render()};$("manual"+i).onchange=()=>{scores[i]=Math.max(0,+$("manual"+i).value||0);render()}}
+wire("submit",submit);$("guess").addEventListener("input",updateSuggestions);$("guess").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});wire("reveal",()=>revealAt(rounds[round].a.findIndex((_,i)=>!revealed.includes(i)),false));wire("strike",()=>{strikes=Math.min(3,strikes+1);playSound("strike");render();msg(strikes===3?"Three strikes! Other team gets a chance to steal.":"Strike added.")});wire("clear",()=>{strikes=0;render();msg("Strikes cleared.")});wire("prev",()=>go(round-1));wire("next",()=>go(round+1));$("roundSelect").onchange=()=>go(+$("roundSelect").value);wire("reset",()=>{if(confirm("Reset all scores and return to round one?")){round=0;revealed=[];strikes=0;scores=[0,0];active=0;activePlayer=0;awarded=false;render();msg("New game started.")}});for(let i=0;i<2;i++){$("teamName"+i).oninput=render;$("minus"+i).onclick=()=>{scores[i]=Math.max(0,scores[i]-10);render()};$("plus"+i).onclick=()=>{scores[i]+=10;render()};$("manual"+i).onchange=()=>{scores[i]=Math.max(0,+$("manual"+i).value||0);render()}}
 render();
 
 const boardChannel=("BroadcastChannel" in window)?new BroadcastChannel("christmas-family-feud-board"):null;
 const isBoardWindow=new URLSearchParams(location.search).get("board")==="1";
-if(isBoardWindow){document.body.classList.add("board-popout");document.title="Christmas Family Feud · Game Board";tab(true);}
+if(isBoardWindow){document.body.classList.add("board-popout");document.title="Family Feud · Game Board";tab(true);}
 function boardSnapshot(){return {round,revealed:[...revealed],strikes,scores:[...scores],active,teams:[team(0),team(1)]};}
 function paintBoard(d){
  if(!d||!rounds[d.round])return;
