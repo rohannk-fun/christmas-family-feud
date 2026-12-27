@@ -37,17 +37,66 @@ body.board-popout .card{animation:festiveGlow 4s ease-in-out infinite}
 <div class="section" style="grid-column:1/-1"><h2>🏆 Score adjustments</h2><div class="scores" style="margin:0"><div><label id="label0">Team Santa score</label><div class="row"><button class="dark" id="minus0">−10</button><input id="manual0" type="number" min="0" value="0"><button class="green" id="plus0">+10</button></div></div><div><label id="label1">Team Grinch score</label><div class="row"><button class="dark" id="minus1">−10</button><input id="manual1" type="number" min="0" value="0"><button class="green" id="plus1">+10</button></div></div></div><h2 style="margin-top:20px">Answer key (host only)</h2><ol id="key"></ol></div></div></section></main>
 <script>
 const rounds=[
-{q:"Name something people put on top of a Christmas tree.",a:[["Star",30],["Angel",24],["A bow",14],["Tinsel",9],["A Santa hat",7],["A family heirloom",6],["A big ornament",5],["Nothing / just lights",5]]},
-{q:"Name a gift people secretly hope they get for Christmas.",a:[["Money / gift cards",26],["New phone",20],["Car",16],["Clothes / shoes",11],["Gaming console",9],["Jewelry",7],["A vacation / trip",6],["Laptop / computer",5]]},
-{q:"Name a food you expect to see at Christmas dinner.",a:[["Ham",25],["Turkey",20],["Mashed potatoes",15],["Mac and cheese",11],["Stuffing",9],["Cookies / dessert",8],["Green bean casserole",7],["Dinner rolls",5]]},
-{q:"Name something people do when they hear Christmas music in November.",a:[["Sing along",23],["Complain",19],["Get excited",16],["Change the station",11],["Start decorating",10],["Dance",8],["Play it louder",7],["Hum / whistle along",6]]},
-{q:"Name a reason someone might end up on Santa's naughty list.",a:[["Being bad / misbehaving",25],["Lying",18],["Fighting with siblings",15],["Not listening",11],["Being greedy",9],["Stealing cookies",7],["Breaking something",8],["Sneaking presents",7]]},
-{q:"Name something you might find in a stocking.",a:[["Candy / chocolate",26],["Gift card / money",19],["Socks",14],["Small toys",11],["Toiletries",9],["An orange",6],["Lip balm",8],["Phone charger",7]]}
+{q:"Name something people do first thing in the morning.",a:[["Check their phone",24],["Brush their teeth",18],["Use the bathroom",16],["Take a shower",13],["Make coffee",10],["Get dressed",8],["Eat breakfast",6],["Hit snooze",5]]},
+{q:"Name something people bring on a road trip.",a:[["Phone",22],["Snacks",20],["Drinks / water",15],["Phone charger",12],["Music",10],["Pillow",8],["Sunglasses",7],["GPS / map",6]]},
+{q:"Name a reason someone might be late.",a:[["Overslept",25],["Traffic",20],["Couldn't find their keys",14],["Took too long getting ready",12],["Public transportation",9],["Bad weather",7],["Forgot something",7],["Car trouble",6]]},
+{q:"Name something you would expect to find in a kitchen.",a:[["Plates",20],["Cups / glasses",17],["Silverware / utensils",16],["Refrigerator",14],["Microwave",10],["Pots and pans",9],["Food",8],["Trash can",6]]},
+{q:"Name something people do when they're bored.",a:[["Scroll on their phone",25],["Watch TV",18],["Sleep / nap",14],["Eat",12],["Listen to music",10],["Play video games",9],["Call or text someone",7],["Read",5]]},
+{q:"Name something people like to collect.",a:[["Coins",20],["Shoes / sneakers",18],["Trading cards",16],["Stamps",12],["Books",10],["Antiques",9],["Toys / figures",8],["Sports memorabilia",7]]}
 ];
 let round=0,revealed=[],strikes=0,scores=[0,0],active=0,activePlayer=0,awarded=false;
 const players=[Array.from({length:8},(_,i)=>"Player "+(i+1)),Array.from({length:8},(_,i)=>"Player "+(i+1))];
 const $=id=>document.getElementById(id),team=i=>$("teamName"+i).value.trim()||"Team "+(i+1);
-const aliases={"star":["tree topper"],"angel":["tree angel"],"bow":["a bow"],"money gift cards":["money","cash","gift card","gift cards"],"new phone":["phone","iphone"],"car":["vehicle"],"clothes shoes":["clothes","shoes","sneakers"],"gaming console":["xbox","playstation","ps5","console"],"mashed potatoes":["potatoes"],"mac cheese":["macaroni and cheese"],"stuffing":["dressing"],"cookies dessert":["cookies","dessert","pie","cake"],"sing along":["sing","singing"],"complain":["complaining","whine"],"get excited":["excited"],"change the station":["skip it","change the song"],"start decorating":["decorate","decorating"],"dance":["dancing"],"being bad misbehaving":["being bad","misbehaving"],"lying":["lie"],"fighting with siblings":["fighting","arguing with siblings"],"not listening":["not obeying"],"being greedy":["greedy"],"stealing cookies":["steal cookies"],"candy chocolate":["candy","chocolate","sweets"],"gift card money":["gift card","money","cash"],"small toys":["toys","toy"],"toiletries":["soap","toothpaste","deodorant"],"orange":["an orange"],"big ornament":["ornament","large ornament"],"nothing just lights":["lights","just lights"],"vacation trip":["vacation","trip","holiday"],"laptop computer":["laptop","computer"],"green bean casserole":["green beans","casserole"],"dinner rolls":["rolls","bread rolls"],"hum whistle along":["hum","whistle","humming"],"play it louder":["turn it up","louder"],"breaking something":["break something","broke something"],"sneaking presents":["sneak presents","snooping for presents"],"lip balm":["chapstick"],"phone charger":["charger","charging cable"]};
+const aliases={
+"check their phone":["check phone","look at phone","phone","scroll phone"],
+"brush their teeth":["brush teeth","brushing teeth"],
+"use the bathroom":["go to the bathroom","use bathroom","bathroom"],
+"take a shower":["shower","get in the shower"],
+"make coffee":["coffee","brew coffee"],
+"get dressed":["get ready","put on clothes"],
+"eat breakfast":["breakfast"],
+"hit snooze":["snooze","turn off alarm"],
+"phone":["cell phone","mobile phone","iphone"],
+"snacks":["food","chips","road trip snacks"],
+"drinks water":["water","bottled water","soda","drinks"],
+"phone charger":["charger","charging cable"],
+"music":["playlist","headphones"],
+"pillow":["blanket"],
+"sunglasses":["shades"],
+"gps map":["gps","map","google maps","navigation"],
+"overslept":["woke up late","slept in"],
+"traffic":["traffic jam","rush hour"],
+"couldnt find their keys":["lost keys","can't find keys","where are my keys"],
+"took too long getting ready":["getting ready","got ready late"],
+"public transportation":["bus","train","missed the bus"],
+"bad weather":["rain","snow","storm"],
+"forgot something":["left something behind","forgot their wallet"],
+"car trouble":["flat tire","car broke down","car problems"],
+"plates":["dishes"],
+"cups glasses":["cups","glasses","mugs"],
+"silverware utensils":["silverware","utensils","forks","spoons"],
+"refrigerator":["fridge"],
+"microwave":["microwave oven"],
+"pots and pans":["pots","pans","cookware"],
+"food":["groceries"],
+"trash can":["garbage can","bin"],
+"scroll on their phone":["scroll","social media","tiktok","instagram"],
+"watch tv":["television","netflix","watch movies"],
+"sleep nap":["sleep","nap","take a nap"],
+"eat":["snack","snacking"],
+"listen to music":["music","listen music"],
+"play video games":["video games","gaming","games"],
+"call or text someone":["call someone","text someone","talk to friends"],
+"read":["reading","books"],
+"coins":["coin collection"],
+"shoes sneakers":["shoes","sneakers"],
+"trading cards":["pokemon cards","baseball cards","sports cards","collectible cards"],
+"stamps":["postage stamps"],
+"books":["book collection"],
+"antiques":["antique items"],
+"toys figures":["toys","action figures","figures"],
+"sports memorabilia":["memorabilia","signed jerseys","sports collectibles"]
+};
 function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\b(a|an|the|some|something|people|and|or)\b/g," ").replace(/\s+/g," ").trim()}
 function findAnswer(guess){
  const g=norm(guess);if(!g)return -1;
