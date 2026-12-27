@@ -176,11 +176,11 @@ render();
 const boardChannel=("BroadcastChannel" in window)?new BroadcastChannel("christmas-family-feud-board"):null;
 const isBoardWindow=new URLSearchParams(location.search).get("board")==="1";
 if(isBoardWindow){document.body.classList.add("board-popout");document.title="Family Feud · Game Board";tab(true);}
-function boardSnapshot(){return {round,revealed:[...revealed],strikes,scores:[...scores],active,teams:[team(0),team(1)]};}
+function boardSnapshot(){return {round,roundData:rounds[round],totalRounds:rounds.length,revealed:[...revealed],strikes,scores:[...scores],active,teams:[team(0),team(1)]};}
 function paintBoard(d){
- if(!d||!rounds[d.round])return;
- const r=rounds[d.round];
- $("roundLabel").textContent="ROUND "+(d.round+1)+" / "+rounds.length;
+ if(!d||(!d.roundData&&!rounds[d.round]))return;
+ const r=d.roundData||rounds[d.round];
+ $("roundLabel").textContent="ROUND "+(d.round+1)+" / "+(d.totalRounds||rounds.length);
  $("question").textContent=r.q;
  $("progress").textContent=d.revealed.length+" / "+r.a.length+" ANSWERS";
  $("answers").innerHTML=r.a.map((a,i)=>'<div class="answer '+(d.revealed.includes(i)?"":"hidden")+'"><span class="word">'+(i+1)+". "+a[0]+'</span><span class="pts">'+a[1]+'</span></div>').join("");
@@ -192,7 +192,7 @@ if(boardChannel){boardChannel.onmessage=e=>{if(isBoardWindow&&e.data?.type==="st
 const originalRender=render;
 render=function(){originalRender();broadcastBoard();};
 wire("popout",()=>{
- const win=window.open(location.pathname+"?board=1","ChristmasFamilyFeudBoard","popup,width=1200,height=900");
+ const win=window.open(location.pathname+"?board=1&refresh="+Date.now(),"FamilyFeudBoard","popup,width=1200,height=900");
  if(!win){msg("Your browser blocked the pop-out. Allow pop-ups for this site, then try again.");return;}
  msg("Game board opened separately. Keep this window for host controls.");
  setTimeout(broadcastBoard,300);setTimeout(broadcastBoard,1000);
